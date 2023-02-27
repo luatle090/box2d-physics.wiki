@@ -1,4 +1,3 @@
-# Box2d
 
 ### Hệ tọa độ của box2d
 
