@@ -113,8 +113,31 @@ Spin 360
 
 ```
 
+## Tổng quan cách sử dụng Box2d
 
-## Các loại Body
+1. Khai báo world
+   - Khai báo gravity cho world
+ 
+2. Khai báo BodyDef
+   - Định nghĩa position của body.
+
+**Lưu ý**: body chỉ là 1 point trong world và chưa có hình dạng
+
+3. Nhận Body từ world với tham số pass vào là BodyDef.
+
+```
+Body body = world.CreateBody(bodydef);
+```
+
+4. Khai báo Shape (hình dạng của body)
+-Fixture có các shape như polygon, edge, chain.
+
+5. Attach shape vào body thông qua việc tạo Fixure
+
+6. Update world để nhận vị trí của body
+ 
+
+## Các thành phần của Body
 
 Như tôi đã trình bày BodyDef khi định nghĩa mặc định sẽ là Static. Vậy Static Body là gì?
 
