@@ -54,7 +54,8 @@ World world = new World(new Vector2(0, 300))
 
 ## Body
 
-Body là các điểm trong World. Không có hình dạng, để có các hình dạng phải thông qua Fixture
+**Body là các điểm trong World**. **Không có hình dạng**, để có các hình dạng phải thông qua Fixture
+
 Body có 2 loại là BodyDef và Body
 
 #### BodyDef
@@ -130,12 +131,21 @@ Body body = world.CreateBody(bodydef);
 ```
 
 4. Khai báo Shape (hình dạng của body)
--Fixture có các shape như polygon, edge, chain.
+   - Fixture có các shape như polygon, edge, chain.
 
 5. Attach shape vào body thông qua việc tạo Fixure
+```
+// định nghĩa shape
+PolygonShape box = new PolygonShape(1);
+box.SetAsBox(ConvertUnits.ToSimUnit(20/2), ConvertUnits.ToSimUnit(10/2));
+// attach shape vào body thông qua Fixture
+Fixture fixture = rigidBody.CreateFixture(box);
+```
 
 6. Update world để nhận vị trí của body
- 
+```
+world.Step(1/60.0, velocityIterations, positionIterations);
+```
 
 ## Các thành phần của Body
 
